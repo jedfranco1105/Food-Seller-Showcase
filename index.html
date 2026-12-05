@@ -1,0 +1,1203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Elay's Kusina by Rusela Franco - Homemade Filipino meals, seafood, rice bowls, and desserts in Imus, Cavite">
+  <title>Elay's Kusina | Home-Based Food Seller Showcase</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: hsla(36, 60%, 97%, 1);
+      color: #2b211e;
+      margin: 0;
+      padding: 0;
+      line-height: 1.6;
+    }
+
+    header.site-header {
+      background-color: #800000;
+      color: #ffffff;
+      border-bottom: 4px solid GoldenRod;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .brand-title {
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1.35rem;
+    }
+
+    .brand-title:hover {
+      color: Gold;
+    }
+
+    nav.main-nav ul {
+      list-style-type: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    nav.main-nav > ul > li {
+      display: inline-block;
+      position: relative;
+    }
+
+    nav.main-nav a.nav-link-custom {
+      display: inline-block;
+      color: #ffffff;
+      text-decoration: none;
+      padding: 12px 16px;
+      border-radius: 6px;
+      transition: background-color 0.3s, color 0.3s;
+    }
+
+    nav.main-nav a.nav-link-custom:link {
+      color: #ffffff;
+    }
+
+    nav.main-nav a.nav-link-custom:hover,
+    nav.main-nav a.nav-link-custom.active-page {
+      background-color: rgb(218, 165, 32);
+      color: #1f1411;
+      font-weight: 600;
+    }
+
+    nav.main-nav a.nav-link-custom:active {
+      background-color: Tomato;
+      color: #ffffff;
+    }
+
+    .dropdown-custom {
+      position: relative;
+      display: inline-block;
+    }
+
+    .dropdown-content-custom {
+      display: none;
+      position: absolute;
+      background-color: #ffffff;
+      min-width: 215px;
+      border: 2px solid #800000;
+      border-radius: 8px;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.2);
+      z-index: 1050;
+      top: 100%;
+      left: 0;
+      overflow: hidden;
+    }
+
+    .dropdown-content-custom a {
+      color: #2b211e;
+      padding: 10px 16px;
+      text-decoration: none;
+      display: block;
+      text-align: left;
+      border-bottom: 1px solid #eee;
+    }
+
+    .dropdown-content-custom a:hover {
+      background-color: rgba(128, 0, 0, 0.1);
+      color: #800000;
+      font-weight: 600;
+    }
+
+    .dropdown-custom:hover .dropdown-content-custom {
+      display: block;
+    }
+
+    .page-section {
+      display: none;
+      padding: 32px 0;
+    }
+
+    .page-section.active-section {
+      display: block;
+    }
+
+    .hero-box {
+      background: linear-gradient(135deg, rgba(128, 0, 0, 0.92), rgba(178, 34, 34, 0.85));
+      color: #ffffff;
+      padding: 48px 32px;
+      border-radius: 14px;
+      border: 3px solid GoldenRod;
+      margin-bottom: 28px;
+    }
+
+    .product-card {
+      background-color: #ffffff;
+      border: 2px solid #e0d6cf;
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 20px;
+      height: 100%;
+      transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+      border-color: Tomato;
+      box-shadow: 0 8px 20px rgba(128, 0, 0, 0.14);
+    }
+
+    .product-img-wrapper {
+      overflow: hidden;
+      border-radius: 8px;
+      margin-bottom: 12px;
+      background-color: #f3ece7;
+      height: 210px;
+    }
+
+    .product-img-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: opacity 0.3s, transform 0.3s;
+    }
+
+    .product-card:hover .product-img-wrapper img {
+      opacity: 0.9;
+      transform: scale(1.03);
+    }
+
+    .btn-brand {
+      background-color: #800000;
+      color: #ffffff;
+      border: 2px solid #800000;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-block;
+      cursor: pointer;
+      transition: background-color 0.25s, color 0.25s;
+    }
+
+    .btn-brand:hover {
+      background-color: Tomato;
+      border-color: Tomato;
+      color: #ffffff;
+    }
+
+    .btn-accent {
+      background-color: GoldenRod;
+      color: #1f1411;
+      border: 2px solid #800000;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-block;
+      cursor: pointer;
+    }
+
+    .btn-accent:hover {
+      background-color: Orange;
+      color: #000000;
+    }
+
+    .table-wrapper {
+      overflow-x: auto;
+      background-color: #ffffff;
+      border-radius: 10px;
+      border: 2px solid #800000;
+      padding: 12px;
+    }
+
+    table.menu-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 600px;
+    }
+
+    table.menu-table caption {
+      caption-side: top;
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: #800000;
+      padding-bottom: 10px;
+    }
+
+    table.menu-table th,
+    table.menu-table td {
+      padding: 12px 16px;
+      text-align: left;
+      border-bottom: 1px solid #dee2e6;
+    }
+
+    table.menu-table thead th {
+      background-color: #800000;
+      color: #ffffff;
+    }
+
+    table.menu-table tbody tr:nth-child(even) {
+      background-color: #fdf3f2;
+    }
+
+    table.menu-table tbody tr:hover {
+      background-color: #ffe8d6;
+    }
+
+    table.menu-table tfoot td {
+      background-color: #f8f1eb;
+      font-weight: 600;
+    }
+
+    .responsive-iframe {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border: 3px solid #800000;
+      border-radius: 10px;
+    }
+
+    .reel-iframe {
+      width: 100%;
+      height: 480px;
+      border: 3px solid #800000;
+      border-radius: 10px;
+      background-color: #000000;
+    }
+
+    .notice-iframe {
+      width: 100%;
+      height: 130px;
+      border: 2px dashed MediumSeaGreen;
+      border-radius: 8px;
+      background-color: #ffffff;
+    }
+
+    .form-box {
+      background-color: #ffffff;
+      border: 2px solid #d8cbc4;
+      border-radius: 12px;
+      padding: 24px;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    input[type="date"],
+    input[type="time"],
+    input[type="number"],
+    input[type="search"],
+    select.custom-select,
+    textarea.custom-textarea {
+      width: 100%;
+      padding: 10px 14px;
+      margin: 6px 0 14px 0;
+      border: 2px solid #ccc;
+      border-radius: 6px;
+    }
+
+    input[type="text"]:focus,
+    input[type="email"]:focus,
+    input[type="tel"]:focus,
+    input[type="date"]:focus,
+    input[type="time"]:focus,
+    input[type="number"]:focus,
+    input[type="search"]:focus,
+    select.custom-select:focus,
+    textarea.custom-textarea:focus {
+      border-color: #800000;
+      outline: none;
+    }
+
+    details.faq-item {
+      background-color: #ffffff;
+      border: 1px solid #d8cbc4;
+      border-radius: 8px;
+      padding: 14px 18px;
+      margin-bottom: 12px;
+    }
+
+    details.faq-item summary {
+      font-weight: 700;
+      color: #800000;
+      cursor: pointer;
+    }
+
+    footer.site-footer {
+      background-color: #2b211e;
+      color: #f4ece8;
+      padding: 32px 0;
+      margin-top: 48px;
+      border-top: 4px solid GoldenRod;
+    }
+
+    footer.site-footer a {
+      color: Gold;
+      text-decoration: none;
+    }
+
+    footer.site-footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container py-2 d-flex flex-wrap justify-content-between align-items-center">
+      <a href="#home" class="brand-title" onclick="showPage('home')" title="Return to Home Page">
+        &#127858; Elay's Kusina
+      </a>
+
+      <nav class="main-nav" aria-label="Main Website Navigation">
+        <ul>
+          <li><a href="#home" class="nav-link-custom active-page" data-page="home" onclick="showPage('home')">Home</a></li>
+
+          <li class="dropdown-custom">
+            <a href="#products" class="nav-link-custom" data-page="products" onclick="showPage('products')">Products &#9662;</a>
+            <div class="dropdown-content-custom">
+              <a href="#products" onclick="filterFromNav('All')">All Menu Items</a>
+              <a href="#products" onclick="filterFromNav('Savory Mains')">Savory Mains</a>
+              <a href="#products" onclick="filterFromNav('Rice Meals')">Rice Meals</a>
+              <a href="#products" onclick="filterFromNav('Noodles & Bowls')">Noodles &amp; Bowls</a>
+              <a href="#products" onclick="filterFromNav('Healthy & Desserts')">Healthy &amp; Desserts</a>
+            </div>
+          </li>
+
+          <li><a href="#estimator" class="nav-link-custom" data-page="estimator" onclick="showPage('estimator')">Price Estimator</a></li>
+          <li><a href="#gallery" class="nav-link-custom" data-page="gallery" onclick="showPage('gallery')">Gallery &amp; Reviews</a></li>
+          <li><a href="#howtoorder" class="nav-link-custom" data-page="howtoorder" onclick="showPage('howtoorder')">How to Order &amp; FAQ</a></li>
+          <li><a href="#about" class="nav-link-custom" data-page="about" onclick="showPage('about')">About Seller</a></li>
+          <li><a href="#contact" class="nav-link-custom" data-page="contact" onclick="showPage('contact')">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section id="home" class="page-section active-section">
+      <div class="hero-box">
+        <div class="row align-items-center">
+          <div class="col-lg-8">
+            <span class="badge bg-warning text-dark mb-2">Freshly Cooked to Order &bull; Imus, Cavite</span>
+            <h1 class="display-5 fw-bold">Elay's Kusina</h1>
+            <p class="lead mt-3">
+              Hearty homemade Filipino rice meals, garlic buttered seafood, comforting noodle bowls, and wholesome desserts prepared fresh by Rusela Franco in Vallejo Place Subd., Imus, Cavite.
+            </p>
+            <div class="mt-4 d-flex flex-wrap gap-2">
+              <button type="button" class="btn-accent" onclick="showPage('products')">Browse Menu</button>
+              <button type="button" class="btn btn-outline-light fw-bold" onclick="showPage('estimator')">Calculate Order Price</button>
+              <a href="data:text/plain;charset=utf-8,ELAY%27S%20KUSINA%20MENU%20PRICE%20LIST%0A1.%20Garlic%20Buttered%20Shrimp%20-%20PHP%20280%0A2.%20Healthy%20Strawberry%20Oat%20Bowl%20-%20PHP%20140%0A3.%20Grilled%20Chicken%20with%20Rice%20-%20PHP%20135%0A4.%20Hot%20Noodle%20Soup%20-%20PHP%20120%0A5.%20Milk%20Avocado%20Dessert%20-%20PHP%20130%0A6.%20Chicken%20Pastil%20-%20PHP%2095%0A%0AOpen%20Mon-Fri%208:00%20AM%20-%2010:00%20PM%20|%20All%20online%20payments%20accepted"
+                 download="Elays_Kusina_Menu.txt"
+                 class="btn btn-light fw-semibold"
+                 title="Download printable menu list">
+                &#11015; Download Menu List
+              </a>
+            </div>
+          </div>
+
+          <div class="col-lg-4 mt-4 mt-lg-0">
+            <iframe class="notice-iframe"
+                    title="Kitchen Hours and Payment Notice"
+                    srcdoc="<div style='font-family:sans-serif; padding:8px; color:#2b211e;'><h4 style='margin:0 0 6px 0; color:#800000;'>&#128226; Kitchen Hours &amp; Payments</h4><p style='margin:0; font-size:13px;'>Open <strong>Mon-Fri, 8:00 A.M. - 10:00 P.M.</strong><br>All online payments accepted (GCash, Maya, Bank Transfer).</p></div>">
+            </iframe>
+
+            <div class="bg-white text-dark p-3 rounded mt-3 border border-warning">
+              <label for="slotProgress" class="fw-bold small d-block mb-1">
+                Daily Kitchen Order Slots: <span id="slotLabel">65% (13 of 20 orders booked)</span>
+              </label>
+              <progress id="slotProgress" value="65" max="100" style="width: 100%; height: 20px;">65%</progress>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-4 mb-4">
+        <div class="col-md-4">
+          <article class="product-card">
+            <h2 class="h5 fw-bold text-danger">&#127834; Savory Rice Meals</h2>
+            <p class="mb-0">Satisfying single-serve and family-size Filipino favorites like Chicken Pastil and Grilled Chicken with steamed rice.</p>
+          </article>
+        </div>
+        <div class="col-md-4">
+          <article class="product-card">
+            <h2 class="h5 fw-bold text-danger">&#129424; Seafood &amp; Hot Bowls</h2>
+            <p class="mb-0">Rich Garlic Buttered Shrimp and steaming creamy noodle soup topped with egg—cooked fresh upon order.</p>
+          </article>
+        </div>
+        <div class="col-md-4">
+          <article class="product-card">
+            <h2 class="h5 fw-bold text-danger">&#127827; Healthy Bowls &amp; Desserts</h2>
+            <p class="mb-0">Refreshing Milk Avocado Dessert and wholesome Strawberry Oat Bowls made with real fruit and creamy milk.</p>
+          </article>
+        </div>
+      </div>
+
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="h4 fw-bold mb-0">Kitchen Bestsellers</h2>
+        <a href="#products" onclick="showPage('products')" class="fw-bold text-decoration-none">View Full Menu &rarr;</a>
+      </div>
+      <div class="row g-4" id="featuredContainer"></div>
+    </section>
+
+    <section id="products" class="page-section">
+      <div class="d-flex flex-wrap justify-content-between align-items-center mb-3">
+        <div>
+          <h1 class="h2 fw-bold mb-1">Elay's Kusina Menu &amp; Lead Times</h1>
+          <p class="text-muted mb-0">Freshly prepared Monday to Friday, 8:00 AM - 10:00 PM.</p>
+        </div>
+        <a href="#pricing-table-bookmark" class="btn-accent mt-2 mt-md-0">&#128203; Jump to Size &amp; Lead Time Table</a>
+      </div>
+
+      <div class="form-box mb-4">
+        <div class="row g-3 align-items-end">
+          <div class="col-md-5">
+            <label for="searchInput" class="fw-bold">Search Menu:</label>
+            <input type="search" id="searchInput" placeholder="Search shrimp, chicken, pastil, avocado, oat..." oninput="renderProducts()">
+          </div>
+          <div class="col-md-4">
+            <label for="categoryFilter" class="fw-bold">Filter by Category:</label>
+            <select id="categoryFilter" class="custom-select" onchange="renderProducts()">
+              <option value="All">All Categories</option>
+              <option value="Savory Mains">Savory Mains</option>
+              <option value="Rice Meals">Rice Meals</option>
+              <option value="Noodles & Bowls">Noodles &amp; Bowls</option>
+              <option value="Healthy & Desserts">Healthy &amp; Desserts</option>
+            </select>
+          </div>
+          <div class="col-md-3">
+            <label for="sortSelect" class="fw-bold">Sort By:</label>
+            <select id="sortSelect" class="custom-select" onchange="renderProducts()">
+              <option value="default">Featured Order</option>
+              <option value="price-asc">Starting Price: Low to High</option>
+              <option value="price-desc">Starting Price: High to Low</option>
+              <option value="lead-asc">Fastest Prep Time</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-4 mb-5" id="productsGrid"></div>
+
+      <div id="pricing-table-bookmark" class="mt-4">
+        <h2 class="h4 fw-bold mb-3">Serving Sizes, Price Ranges &amp; Preparation Lead Times</h2>
+        <div class="table-wrapper">
+          <table class="menu-table" aria-labelledby="tbl-caption">
+            <caption id="tbl-caption">Elay's Kusina Serving Options, Prices (PHP), and Advance Order Notice</caption>
+            <thead>
+              <tr>
+                <th scope="col">Menu Category</th>
+                <th scope="col">Serving Option</th>
+                <th scope="col">Estimated Yield</th>
+                <th scope="col">Price Range</th>
+                <th scope="col">Preparation / Lead Time</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row" rowspan="2">Savory Mains</th>
+                <td>Solo / Regular Tub (Garlic Buttered Shrimp)</td>
+                <td>1 - 2 persons</td>
+                <td>&#8369;280 - &#8369;320</td>
+                <td>Same Day (1-2 Hours)</td>
+              </tr>
+              <tr>
+                <td>Sharing / Party Platter</td>
+                <td>4 - 6 persons</td>
+                <td>&#8369;550 - &#8369;650</td>
+                <td>1 Day Advance Notice</td>
+              </tr>
+              <tr>
+                <th scope="row" rowspan="2">Rice Meals</th>
+                <td>Chicken Pastil with Steamed Rice &amp; Egg</td>
+                <td>1 person (Solo Meal)</td>
+                <td>&#8369;95 - &#8369;130</td>
+                <td>Same Day (45 Mins)</td>
+              </tr>
+              <tr>
+                <td>Grilled Chicken with Rice &amp; Calamansi</td>
+                <td>1 person (Solo Meal)</td>
+                <td>&#8369;135 - &#8369;170</td>
+                <td>Same Day (1 Hour)</td>
+              </tr>
+              <tr>
+                <th scope="row">Noodles &amp; Bowls</th>
+                <td>Hot Creamy Noodle Soup with Egg</td>
+                <td>1 generous bowl</td>
+                <td>&#8369;120 - &#8369;150</td>
+                <td>Same Day (45 Mins)</td>
+              </tr>
+              <tr>
+                <th scope="row">Healthy &amp; Desserts</th>
+                <td>Strawberry Oat Bowl / Milk Avocado Dessert</td>
+                <td>1 cup / bowl (12-16 oz)</td>
+                <td>&#8369;130 - &#8369;180</td>
+                <td>Same Day (1 Hour)</td>
+              </tr>
+            </tbody>
+            <tfoot>
+              <tr>
+                <td colspan="5">* Bulk orders (10+ meals or party platters) require at least 1 day advance notice. Rider delivery fee is shouldered by the customer.</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="estimator" class="page-section">
+      <h1 class="h2 fw-bold mb-2">Meal &amp; Order Price Estimator</h1>
+      <p class="text-muted mb-4">Choose your dish, serving size, quantity, and add-ons to calculate your estimated total.</p>
+
+      <div class="row g-4">
+        <div class="col-lg-7">
+          <form class="form-box" id="estimatorForm" oninput="calculateEstimate()">
+            <h2 class="h5 fw-bold mb-3">1. Configure Your Order</h2>
+
+            <label for="estProduct" class="fw-bold">Choose Menu Item:</label>
+            <select id="estProduct" class="custom-select" onchange="calculateEstimate()">
+              <option value="280" data-lead="Same Day (1-2 hrs)" data-name="Garlic Buttered Shrimp">
+                Garlic Buttered Shrimp (Base: &#8369;280)
+              </option>
+              <option value="140" data-lead="Same Day (1 hr)" data-name="Healthy Strawberry Oat Bowl">
+                Healthy Strawberry Oat Bowl (Base: &#8369;140)
+              </option>
+              <option value="135" data-lead="Same Day (1 hr)" data-name="Grilled Chicken with Rice">
+                Grilled Chicken with Rice (Base: &#8369;135)
+              </option>
+              <option value="120" data-lead="Same Day (45 mins)" data-name="Hot Noodle Soup">
+                Hot Noodle Soup (Base: &#8369;120)
+              </option>
+              <option value="130" data-lead="Same Day (1 hr)" data-name="Milk Avocado Dessert">
+                Milk Avocado Dessert (Base: &#8369;130)
+              </option>
+              <option value="95" data-lead="Same Day (45 mins)" data-name="Chicken Pastil">
+                Chicken Pastil (Base: &#8369;95)
+              </option>
+            </select>
+
+            <label class="fw-bold d-block mt-2">2. Select Serving Size (Radio Buttons - Module 12):</label>
+            <div class="mb-3">
+              <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" name="sizeOption" id="sizeSmall" value="1" data-label="Regular / Solo Serving (1.0x)" checked onchange="calculateEstimate()">
+                <label class="form-check-label" for="sizeSmall">Regular / Solo (1.0x)</label>
+              </div>
+              <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" name="sizeOption" id="sizeMedium" value="1.4" data-label="Large / Double Portion (1.4x)" onchange="calculateEstimate()">
+                <label class="form-check-label" for="sizeMedium">Large / Double (1.4x)</label>
+              </div>
+              <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" name="sizeOption" id="sizeLarge" value="2.0" data-label="Sharing / Barkada Size (2.0x)" onchange="calculateEstimate()">
+                <label class="form-check-label" for="sizeLarge">Sharing Size (2.0x)</label>
+              </div>
+            </div>
+
+            <label for="estQtyRange" class="fw-bold">
+              3. Quantity (Orders / Bowls): <output id="qtyOutput" for="estQtyRange" class="badge bg-danger fs-6">1</output>
+            </label>
+            <input type="range" class="form-range my-2" id="estQtyRange" min="1" max="20" step="1" value="1"
+                   oninput="qtyOutput.value = this.value; calculateEstimate();">
+
+            <label class="fw-bold d-block mt-3">4. Optional Add-Ons (Checkboxes - Module 12):</label>
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="addonRice" value="25" onchange="calculateEstimate()">
+              <label class="form-check-label" for="addonRice">Extra Steamed Rice (+&#8369;25)</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="addonEgg" value="20" onchange="calculateEstimate()">
+              <label class="form-check-label" for="addonEgg">Extra Boiled Egg (+&#8369;20)</label>
+            </div>
+            <div class="form-check mb-3">
+              <input class="form-check-input" type="checkbox" id="addonChili" value="15" onchange="calculateEstimate()">
+              <label class="form-check-label" for="addonChili">Extra Chili Garlic / Calamansi Side (+&#8369;15)</label>
+            </div>
+
+            <div class="d-flex align-items-center gap-3 mt-2">
+              <label for="frostingColor" class="fw-bold mb-0">Gift Tag / Note Sticker Accent Color:</label>
+              <input type="color" id="frostingColor" value="#800000" onchange="calculateEstimate()">
+              <span id="colorHexLabel" class="small text-muted">#800000</span>
+            </div>
+          </form>
+        </div>
+
+        <div class="col-lg-5">
+          <aside class="form-box h-100 d-flex flex-column justify-content-between" style="border-color: #800000; background-color: #fffaf7;">
+            <div>
+              <h2 class="h5 fw-bold text-danger mb-3">Estimated Order Summary</h2>
+              <p class="mb-1"><strong>Item:</strong> <span id="sumItem">Garlic Buttered Shrimp</span></p>
+              <p class="mb-1"><strong>Size:</strong> <span id="sumSize">Regular / Solo Serving (1.0x)</span></p>
+              <p class="mb-1"><strong>Quantity:</strong> <span id="sumQty">1</span></p>
+              <p class="mb-1"><strong>Add-ons Total:</strong> &#8369;<span id="sumAddons">0</span></p>
+              <p class="mb-3"><strong>Prep Time:</strong> <span id="sumLead" class="badge bg-success">Same Day (1-2 hrs)</span></p>
+              <hr>
+              <div class="d-flex justify-content-between align-items-center">
+                <span class="fs-5 fw-bold">Estimated Total:</span>
+                <span class="display-6 fw-bold text-danger">&#8369;<span id="sumTotal">280</span></span>
+              </div>
+              <p class="small text-muted mt-2">* Delivery fee within Imus / nearby Cavite areas is separate. All online payments accepted.</p>
+            </div>
+
+            <button type="button" class="btn-brand w-100 mt-3" onclick="sendEstimateToContact()">
+              Send This Order to Elay's Kusina &rarr;
+            </button>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery" class="page-section">
+      <h1 class="h2 fw-bold mb-2">Customer Testimonials &amp; Photo Gallery</h1>
+      <p class="text-muted mb-4">Customer snapshots and reviews from Elay's Kusina orders will appear here soon.</p>
+
+      <div class="form-box text-center py-5 mb-4">
+        <h2 class="h5 fw-bold text-danger">No Gallery Photos Yet</h2>
+        <p class="text-muted mb-3">We are just getting started! Browse our freshly cooked menu items on the Products page.</p>
+        <button type="button" class="btn-brand" onclick="showPage('products')">View Menu Photos</button>
+      </div>
+
+      <h2 class="h4 fw-bold mb-3">Customer Reviews</h2>
+      <div class="form-box text-center py-4">
+        <p class="text-muted mb-0">No customer reviews posted yet. Be one of our first customers to try Elay's Kusina!</p>
+      </div>
+    </section>
+
+    <section id="howtoorder" class="page-section">
+      <h1 class="h2 fw-bold mb-4">How to Order &amp; Frequently Asked Questions</h1>
+
+      <div class="row g-4">
+        <div class="col-lg-6">
+          <div class="form-box h-100">
+            <h2 class="h5 fw-bold text-danger mb-3">4 Simple Steps to Place an Order</h2>
+            <ol class="ps-3">
+              <li class="mb-3">
+                <strong>Pick Your Dishes:</strong> Browse our menu on the <a href="#products" onclick="showPage('products')">Products</a> page or compute your total using the <a href="#estimator" onclick="showPage('estimator')">Price Estimator</a>.
+              </li>
+              <li class="mb-3">
+                <strong>Send Your Order Details:</strong> Fill out the form on the <a href="#contact" onclick="showPage('contact')">Contact</a> page or message us on Facebook with your order, date, and preferred time.
+              </li>
+              <li class="mb-3">
+                <strong>Pay Online:</strong> Settle your order via any online payment method (GCash, Maya, or Bank Transfer) once we confirm availability.
+              </li>
+              <li class="mb-0">
+                <strong>Pickup or Delivery:</strong> Pick up at <strong>Vallejo Place Subd., Brgy. Pasong Buaya II, Imus, Cavite</strong> or book your preferred delivery rider.
+              </li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <h2 class="h5 fw-bold text-danger mb-3">Frequently Asked Questions (Click to Expand)</h2>
+
+          <details class="faq-item" open>
+            <summary>What are your operating hours?</summary>
+            <p class="mt-2 mb-0">Elay's Kusina is open Monday to Friday, from 8:00 A.M. to 10:00 P.M.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>What payment methods do you accept?</summary>
+            <p class="mt-2 mb-0">We accept all online payments, including GCash, Maya, and online bank transfers.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Where are you located for pickup?</summary>
+            <p class="mt-2 mb-0">We are located at Barangay Pasong Buaya II, Vallejo Place Subd., Imus, Cavite.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Can I request extra spice or specific allergy adjustments?</summary>
+            <p class="mt-2 mb-0">Yes! Please indicate any seafood, dairy, egg, gluten, or nut allergies in the message box when placing your order.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="page-section">
+      <div class="row g-4 align-items-start">
+        <div class="col-lg-6">
+          <h1 class="h2 fw-bold mb-3">About Elay's Kusina</h1>
+          <p>
+            Welcome to <strong>Elay's Kusina</strong>, a home-based kitchen run by <strong>Rusela Franco</strong> in <strong>Barangay Pasong Buaya II, Vallejo Place Subd., Imus, Cavite</strong>.
+          </p>
+          <p>
+            We cook comforting, flavorful meals in small batches—from garlicky buttered shrimp and tender chicken pastil to creamy hot noodle soup and refreshing fruit desserts.
+          </p>
+
+          <dl class="row mt-3 bg-white p-3 rounded border">
+            <dt class="col-sm-4">Owner / Cook:</dt>
+            <dd class="col-sm-8">Rusela Franco</dd>
+
+            <dt class="col-sm-4">Kitchen Location:</dt>
+            <dd class="col-sm-8">Barangay Pasong Buaya II, Vallejo Place Subd., Imus, Cavite</dd>
+
+            <dt class="col-sm-4">Operating Hours:</dt>
+            <dd class="col-sm-8">Monday - Friday, 8:00 A.M. - 10:00 P.M.</dd>
+
+            <dt class="col-sm-4">Payment Options:</dt>
+            <dd class="col-sm-8 mb-0">All online payments accepted</dd>
+          </dl>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="form-box">
+            <h2 class="h5 fw-bold mb-2">Inside Elay's Kusina (Kitchen Reel)</h2>
+            <p class="small text-muted mb-2">Watch our kitchen video clip below:</p>
+            <iframe class="reel-iframe"
+                    src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1299352799065505&show_text=false&width=360"
+                    title="Elay's Kusina Facebook Reel Video"
+                    loading="lazy"
+                    allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+                    allowfullscreen>
+            </iframe>
+            <p class="small mt-2 mb-0">
+              Video not displaying in your browser?
+              <a href="https://www.facebook.com/reel/1299352799065505" target="_blank" rel="noopener noreferrer">Watch directly on Facebook &rarr;</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="page-section">
+      <h1 class="h2 fw-bold mb-2">Contact Elay's Kusina &amp; Place an Order</h1>
+      <p class="text-muted mb-4">Send your order inquiry below or reach us directly via phone, email, or Facebook.</p>
+
+      <div class="row g-4">
+        <div class="col-lg-7">
+          <form class="form-box" id="orderInquiryForm" action="#contact" method="POST" enctype="multipart/form-data" onsubmit="handleOrderSubmit(event)">
+            <h2 class="h5 fw-bold text-danger mb-3">Order &amp; Message Form</h2>
+
+            <input type="hidden" name="form_source" value="Elays_Kusina_Website">
+
+            <div class="row">
+              <div class="col-md-6">
+                <label for="custName" class="fw-bold">Full Name: *</label>
+                <input type="text" id="custName" name="custName" placeholder="Juan Dela Cruz" required>
+              </div>
+              <div class="col-md-6">
+                <label for="custEmail" class="fw-bold">Email Address: *</label>
+                <input type="email" id="custEmail" name="custEmail" placeholder="juan@example.com" required>
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="col-md-6">
+                <label for="custPhone" class="fw-bold">Mobile Number (PH Format): *</label>
+                <input type="tel" id="custPhone" name="custPhone" pattern="09[0-9]{9}" placeholder="09171234567" required>
+              </div>
+              <div class="col-md-6">
+                <label for="occasionInput" class="fw-bold">Meal Purpose / Occasion:</label>
+                <input list="occasionList" id="occasionInput" name="occasion" placeholder="Pick or type meal purpose">
+                <datalist id="occasionList">
+                  <option value="Lunch / Dinner Meal">
+                  <option value="Merienda / Snack">
+                  <option value="Family Sharing">
+                  <option value="Office / Group Order">
+                </datalist>
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="col-md-6">
+                <label for="orderDate" class="fw-bold">Preferred Order Date: *</label>
+                <input type="date" id="orderDate" name="orderDate" required>
+              </div>
+              <div class="col-md-6">
+                <label for="orderTime" class="fw-bold">Pickup / Delivery Time (8 AM - 10 PM):</label>
+                <input type="time" id="orderTime" name="orderTime" min="08:00" max="22:00" value="12:00">
+              </div>
+            </div>
+
+            <label class="fw-bold d-block">Fulfillment Method:</label>
+            <div class="mb-3">
+              <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" name="fulfillment" id="fulfillPickup" value="Self Pickup" checked>
+                <label class="form-check-label" for="fulfillPickup">Self Pickup (Vallejo Place Subd., Imus)</label>
+              </div>
+              <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" name="fulfillment" id="fulfillDelivery" value="Rider Delivery">
+                <label class="form-check-label" for="fulfillDelivery">Courier Delivery (Grab / Lalamove)</label>
+              </div>
+            </div>
+
+            <label for="designPeg" class="fw-bold">Upload Payment Receipt / Order Reference (Optional):</label>
+            <input type="file" class="form-control mb-3" id="designPeg" name="designPeg" accept="image/*">
+
+            <label for="orderMessage" class="fw-bold">Order Details / Message: *</label>
+            <textarea id="orderMessage" name="orderMessage" class="custom-textarea" rows="4"
+                      placeholder="List your dishes, quantities, special requests, or delivery landmark..." required></textarea>
+
+            <div class="d-flex gap-2">
+              <button type="submit" class="btn-brand">Send Order Inquiry</button>
+              <button type="reset" class="btn btn-outline-secondary">Reset Form</button>
+            </div>
+
+            <div id="formFeedback" class="alert alert-success mt-3 d-none" role="alert"></div>
+          </form>
+        </div>
+
+        <div class="col-lg-5">
+          <div class="form-box mb-4">
+            <h2 class="h5 fw-bold text-danger mb-3">Direct Contact &amp; Social Media</h2>
+            <ul class="list-unstyled mb-0">
+              <li class="mb-2">
+                <strong>&#128222; Call / SMS:</strong>
+                <a href="tel:+639171234555" title="Call Rusela Franco">+63 917 123 9876</a>
+              </li>
+              <li class="mb-2">
+                <strong>&#9993; Email:</strong>
+                <a href="mailto:jedfranco1105@gmail.com?subject=Elay's%20Kusina%20Order%20Inquiry">jedfranco1105@gmail.com</a>
+              </li>
+              <li class="mb-2">
+                <strong>&#127760; Facebook:</strong>
+                <a href="https://www.facebook.com/Lost.Jedi.21/" target="_blank" rel="noopener noreferrer">facebook.com/Lost.Jedi.21</a>
+              </li>
+              <li class="mb-0">
+                <strong>&#128205; Address:</strong>
+                Barangay Pasong Buaya II, Vallejo Place Subd., Imus, Cavite
+              </li>
+            </ul>
+          </div>
+
+          <div class="form-box">
+            <h2 class="h5 fw-bold text-danger mb-2">Pickup Location Map</h2>
+            <p class="small text-muted">Vallejo Place Subdivision, Brgy. Pasong Buaya II, Imus, Cavite:</p>
+            <iframe class="responsive-iframe"
+                    src="https://www.google.com/maps?q=Vallejo+Place+Subdivision,+Pasong+Buaya+II,+Imus,+Cavite,+Philippines&output=embed"
+                    loading="lazy"
+                    title="Vallejo Place Subdivision Imus Cavite Pickup Map">
+            </iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="modal fade" id="productModal" tabindex="-1" aria-labelledby="modalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header" style="background-color: #800000; color: #ffffff;">
+          <h3 class="modal-title h5" id="modalTitle">Product Details</h3>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <img id="modalImg" src="" alt="Dish preview" class="img-fluid rounded mb-3" style="max-height: 240px; width: 100%; object-fit: cover;">
+          <span id="modalCategory" class="badge bg-warning text-dark mb-2"></span>
+          <p id="modalDesc"></p>
+          <ul class="list-group mb-3">
+            <li class="list-group-item"><strong>Price Range:</strong> <span id="modalPrice"></span></li>
+            <li class="list-group-item"><strong>Preparation Time:</strong> <span id="modalLead"></span></li>
+            <li class="list-group-item"><strong>Allergen &amp; Storage Info:</strong> <span id="modalNotes"></span></li>
+          </ul>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+          <button type="button" class="btn-brand" data-bs-dismiss="modal" onclick="inquireProduct()">Order This Dish</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-5">
+          <h3 class="h5 fw-bold text-warning">Elay's Kusina</h3>
+          <p class="small mb-1">Barangay Pasong Buaya II, Vallejo Place Subd., Imus, Cavite</p>
+          <p class="small mb-2">Open Mon-Fri, 8:00 A.M. - 10:00 P.M. &bull; All online payments accepted</p>
+          <p class="small mb-0">&copy; 2026 Rusela Franco. All rights reserved.</p>
+        </div>
+        <div class="col-md-4">
+          <h4 class="h6 fw-bold text-warning">Quick Navigation</h4>
+          <ul class="list-unstyled small">
+            <li><a href="#home" onclick="showPage('home')">Home</a></li>
+            <li><a href="#products" onclick="showPage('products')">Menu &amp; Price Table</a></li>
+            <li><a href="#estimator" onclick="showPage('estimator')">Price Estimator</a></li>
+            <li><a href="#contact" onclick="showPage('contact')">Contact &amp; Order Form</a></li>
+          </ul>
+        </div>
+        <div class="col-md-3">
+          <h4 class="h6 fw-bold text-warning">Project Folder Structure</h4>
+          <pre class="small bg-dark text-light p-2 rounded mb-0">project-folder/
+├── index.html
+└── images/
+    ├── garlic buttered shrimp.jpg
+    ├── healthy strawberry oat bowl.jpg
+    ├── grilled chicken and rice.jpg
+    ├── hot noodle soup.jpg
+    ├── milk avocado desert.jpg
+    └── chicken pastil.jpg</pre>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    const products = [
+      {
+        id: 1,
+        name: "Garlic Buttered Shrimp",
+        category: "Savory Mains",
+        basePrice: 280,
+        priceRange: "PHP 280 - PHP 650",
+        leadHours: 2,
+        leadText: "Same Day (1-2 Hours)",
+        featured: true,
+        description: "Juicy fresh shrimp sauteed in rich golden butter, minced roasted garlic, and a hint of red chili for a savory kick.",
+        notes: "Allergen Warning: Contains shellfish (shrimp) and dairy (butter). Best enjoyed hot.",
+        image: "images/garlic buttered shrimp.jpg"
+      },
+      {
+        id: 2,
+        name: "Healthy Strawberry Oat Bowl",
+        category: "Healthy & Desserts",
+        basePrice: 140,
+        priceRange: "PHP 140 - PHP 220",
+        leadHours: 1,
+        leadText: "Same Day (1 Hour)",
+        featured: true,
+        description: "Creamy rolled oats blended with sweet strawberry milk, topped with fresh sliced strawberries, crunchy granola clusters, and slivered almonds.",
+        notes: "Allergen Warning: Contains tree nuts (almonds), dairy, and oats. Keep refrigerated.",
+        image: "images/healthy strawberry oat bowl.jpg"
+      },
+      {
+        id: 3,
+        name: "Grilled Chicken with Rice",
+        category: "Rice Meals",
+        basePrice: 135,
+        priceRange: "PHP 135 - PHP 240",
+        leadHours: 1,
+        leadText: "Same Day (1 Hour)",
+        featured: true,
+        description: "Tender marinated boneless chicken grilled to smoky perfection, served with steamed white rice, fresh calamansi, and bird's eye chili.",
+        notes: "Allergen Warning: Marinade contains soy and wheat. Best served warm.",
+        image: "images/grilled chicken and rice.jpg"
+      },
+      {
+        id: 4,
+        name: "Hot Noodle Soup",
+        category: "Noodles & Bowls",
+        basePrice: 120,
+        priceRange: "PHP 120 - PHP 210",
+        leadHours: 1,
+        leadText: "Same Day (45 Mins)",
+        featured: false,
+        description: "Steaming savory creamy broth loaded with springy noodles, crabstick strips, chopped scallions, cracked black pepper, and boiled egg halves.",
+        notes: "Allergen Warning: Contains wheat, egg, soy, and seafood/fish surimi. Serve piping hot.",
+        image: "images/hot noodle soup.jpg"
+      },
+      {
+        id: 5,
+        name: "Milk Avocado Dessert",
+        category: "Healthy & Desserts",
+        basePrice: 130,
+        priceRange: "PHP 130 - PHP 230",
+        leadHours: 1,
+        leadText: "Same Day (1 Hour)",
+        featured: false,
+        description: "Freshly cubed ripe Philippine avocados drizzled generously with chilled sweetened condensed and creamy milk.",
+        notes: "Allergen Warning: Contains dairy (milk). Keep chilled and consume within 24 hours.",
+        image: "images/milk avocado desert.jpg"
+      },
+      {
+        id: 6,
+        name: "Chicken Pastil",
+        category: "Rice Meals",
+        basePrice: 95,
+        priceRange: "PHP 95 - PHP 180",
+        leadHours: 1,
+        leadText: "Same Day (45 Mins)",
+        featured: false,
+        description: "Flavorful shredded chicken breast slow-cooked in savory soy-garlic spices, paired with warm steamed rice and hard-boiled egg.",
+        notes: "Allergen Warning: Contains egg and soy. Great for budget-friendly daily meals.",
+        image: "images/chicken pastil.jpg"
+      }
+    ];
+
+    let selectedModalProduct = "";
+
+    function showPage(pageId) {
+      document.querySelectorAll('.page-section').forEach(function(sec) {
+        sec.classList.remove('active-section');
+      });
+      const target = document.getElementById(pageId);
+      if (target) {
+        target.classList.add('active-section');
+      }
+
+      document.querySelectorAll('.nav-link-custom').forEach(function(link) {
+        link.classList.remove('active-page');
+        if (link.getAttribute('data-page') === pageId) {
+          link.classList.add('active-page');
+        }
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function filterFromNav(category) {
+      showPage('products');
+      document.getElementById('categoryFilter').value = category;
+      renderProducts();
+    }
+
+    function createProductCardHTML(item) {
+      return (
+        '<div class="col-md-6 col-lg-4">' +
+          '<article class="product-card d-flex flex-column justify-content-between">' +
+            '<div>' +
+              '<div class="product-img-wrapper">' +
+                '<img src="' + item.image + '" alt="' + item.name + '">' +
+              '</div>' +
+              '<span class="badge bg-warning text-dark mb-2">' + item.category + '</span>' +
+              '<h3 class="h5 fw-bold">' + item.name + '</h3>' +
+              '<p class="small text-muted">' + item.description + '</p>' +
+            '</div>' +
+            '<div>' +
+              '<hr class="my-2">' +
+              '<div class="d-flex justify-content-between align-items-center mb-2">' +
+                '<span class="fw-bold text-danger">' + item.priceRange + '</span>' +
+                '<span class="badge bg-light text-dark border">&#9200; ' + item.leadText + '</span>' +
+              '</div>' +
+              '<button type="button" class="btn-brand w-100" onclick="openProductModal(' + item.id + ')">' +
+                'View Details &amp; Allergens' +
+              '</button>' +
+            '</div>' +
+          '</article>' +
+        '</div>'
+      );
+    }
+
+    function renderFeatured() {
+      const container = document.getElementById('featuredContainer');
+      const featuredItems = products.filter(function(p) { return p.featured; });
+      container.innerHTML = featuredItems.map(createProductCardHTML).join('');
+    }
+
+    function renderProducts() {
+      const query = document.getElementById('searchInput').value.toLowerCase().trim();
+      const category = document.getElementById('categoryFilter').value;
+      const sortBy = document.getElementById('sortSelect').value;
+
+      let filtered = products.filter(function(item) {
+        const matchesCat = (category === 'All') || (item.category === category);
+        const matchesQuery = item.name.toLowerCase().includes(query) ||
+                             item.description.toLowerCase().includes(query) ||
+                             item.category.toLowerCase().includes(query);
+        return matchesCat && matchesQuery;
+      });
+
+      if (sortBy === 'price-asc') {
+        filtered.sort(function(a, b) { return a.basePrice - b.basePrice; });
+      } else if (sortBy === 'price-desc') {
+        filtered.sort(function(a, b) { return b.basePrice - a.basePrice; });
+      } else if (sortBy === 'lead-asc') {
+        filtered.sort(function(a, b) { return a.leadHours - b.leadHours; });
+      }
+
+      const grid = document.getElementById('productsGrid');
+      if (filtered.length === 0) {
+        grid.innerHTML = '<div class="col-12"><div class="alert alert-warning">No matching dishes found. Try clearing your search filter.</div></div>';
+      } else {
+        grid.innerHTML = filtered.map(createProductCardHTML).join('');
+      }
+    }
+
+    function openProductModal(id) {
+      const item = products.find(function(p) { return p.id === id; });
+      if (!item) return;
+
+      selectedModalProduct = item.name;
+      document.getElementById('modalTitle').textContent = item.name;
+      document.getElementById('modalImg').src = item.image;
+      document.getElementById('modalCategory').textContent = item.category;
+      document.getElementById('modalDesc').textContent = item.description;
+      document.getElementById('modalPrice').textContent = item.priceRange;
+      document.getElementById('modalLead').textContent = item.leadText;
+      document.getElementById('modalNotes').textContent = item.notes;
+
+      const modal = new bootstrap.Modal(document.getElementById('productModal'));
+      modal.show();
+    }
+
+    function inquireProduct() {
+      showPage('contact');
+      const msgBox = document.getElementById('orderMessage');
+      msgBox.value = "Hi Elay's Kusina! I would like to order:\n- Dish: " + selectedModalProduct + "\n- Serving Size & Quantity: [Enter size/qty]\n";
+      msgBox.focus();
+    }
+
+    function calculateEstimate() {
+      const productSelect = document.getElementById('estProduct');
+      const selectedOption = productSelect.options[productSelect.selectedIndex];
+      const basePrice = parseFloat(selectedOption.value);
+      const itemName = selectedOption.getAttribute('data-name');
+      const leadText = selectedOption.getAttribute('data-lead');
+
+      const sizeRadio = document.querySelector('input[name="sizeOption"]:checked');
+      const sizeMultiplier = parseFloat(sizeRadio.value);
+      const sizeLabel = sizeRadio.getAttribute('data-label');
+
+      const qty = parseInt(document.getElementById('estQtyRange').value, 10);
+
+      let addons = 0;
+      if (document.getElementById('addonRice').checked) addons += 25;
+      if (document.getElementById('addonEgg').checked) addons += 20;
+      if (document.getElementById('addonChili').checked) addons += 15;
+
+      const colorHex = document.getElementById('frostingColor').value;
+      document.getElementById('colorHexLabel').textContent = colorHex;
+
+      const total = Math.round((basePrice * sizeMultiplier * qty) + (addons * qty));
+
+      document.getElementById('sumItem').textContent = itemName;
+      document.getElementById('sumSize').textContent = sizeLabel;
+      document.getElementById('sumQty').textContent = qty;
+      document.getElementById('sumAddons').textContent = addons * qty;
+      document.getElementById('sumLead').textContent = leadText;
+      document.getElementById('sumTotal').textContent = total.toLocaleString();
+    }
+
+    function sendEstimateToContact() {
+      const item = document.getElementById('sumItem').textContent;
+      const size = document.getElementById('sumSize').textContent;
+      const qty = document.getElementById('sumQty').textContent;
+      const total = document.getElementById('sumTotal').textContent;
+
+      showPage('contact');
+      const msgBox = document.getElementById('orderMessage');
+      msgBox.value =
+        "Hello Elay's Kusina! I used your Price Estimator and would like to order:\n" +
+        "- Dish: " + item + "\n" +
+        "- Serving Size: " + size + "\n" +
+        "- Quantity: " + qty + "\n" +
+        "- Estimated Total: PHP " + total + "\n\n" +
+        "Please let me know your online payment details!";
+      msgBox.focus();
+    }
+
+    function handleOrderSubmit(event) {
+      event.preventDefault();
+      const name = document.getElementById('custName').value;
+      const date = document.getElementById('orderDate').value;
+      const feedback = document.getElementById('formFeedback');
+
+      feedback.classList.remove('d-none');
+      feedback.innerHTML = "<strong>Thank you, " + name + "!</strong> Your order inquiry for <strong>" + date + "</strong> has been recorded. Rusela Franco will message you shortly with online payment details.";
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+      renderFeatured();
+      renderProducts();
+      calculateEstimate();
+    });
+  </script>
+</body>
+</html>
